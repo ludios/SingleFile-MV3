@@ -203,7 +203,9 @@ async function downloadTabPage(message, tab) {
 			message.content = contents.join("");
 			try {
 				message.url = await offscreen.getBlobURL(Array.from(new TextEncoder().encode(message.content)), message.mimeType);
-				await downloadContent(new Blob(contents, { type: message.mimeType }), message, tab);
+				// the joined parts: a part can end between the two halves of a surrogate pair, which
+				// would each be encoded as U+FFFD
+				await downloadContent(new Blob([message.content], { type: message.mimeType }), message, tab);
 			} finally {
 				try {
 					await offscreen.revokeObjectURL(message.url);
