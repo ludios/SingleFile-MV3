@@ -1,5 +1,10 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync, realpathSync } from "node:fs";
+import { resolve as resolvePath } from "node:path";
 import resolve from "@rollup/plugin-node-resolve";
 import { stripTypes } from "single-file-core/strip-types.js";
+
+const BUILD_INFO_PATH = resolvePath("src/core/common/build-info.js");
 
 // single-file-core is TypeScript limited to erasable syntax, whose types its stripTypes removes
 // with the blanks they would leave; the code moves, so warnings point into the stripped code
@@ -8,6 +13,21 @@ const stripCoreTypes = {
 	transform(code, id) {
 		if (id.endsWith(".ts")) {
 			return { code: stripTypes(code), map: { mappings: "" } };
+		}
+	}
+};
+
+// what src/core/common/build-info.js exports is written here, since a commit cannot name itself
+const buildInfo = {
+	name: "build-info",
+	load(id) {
+		if (id == BUILD_INFO_PATH) {
+			const info = {
+				EXTENSION_VERSION: JSON.parse(readFileSync("manifest.json", "utf8")).version,
+				EXTENSION_COMMIT: getCommit("."),
+				CORE_COMMIT: getCommit(realpathSync("node_modules/single-file-core"))
+			};
+			return Object.keys(info).map(name => "export const " + name + " = " + JSON.stringify(info[name]) + ";").join("\n");
 		}
 	}
 };
@@ -40,5 +60,16 @@ export default BUNDLES.map(([input, file, format, name]) => ({
 	input,
 	output: { file: "lib/" + file, format, name },
 	context: "this",
-	plugins: [resolve(), stripCoreTypes]
+	plugins: [resolve(), buildInfo, stripCoreTypes]
 }));
+
+// the empty string outside a git checkout, e.g. in the source archive of the extension
+function getCommit(directory) {
+	try {
+		const git = (...args) => execFileSync("git", args, { cwd: directory, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+		return git("rev-parse", "HEAD") + (git("status", "--porcelain", "--untracked-files=no") ? "-dirty" : "");
+		// eslint-disable-next-line no-unused-vars
+	} catch (error) {
+		return "";
+	}
+}

@@ -32,6 +32,7 @@ import {
 	DEFAULT_REPLACEMENT_CHARACTERS as DEFAULT_FILENAME_REPLACEMENT_CHARACTERS
 } from "./../../ui/common/filename-replacement.js";
 import { DEFAULT_MAX_APPENDED_DATA_LENGTH } from "single-file-core/processors/compression/compression-constants.ts";
+import { EXTENSION_VERSION, EXTENSION_COMMIT, CORE_COMMIT } from "./../common/build-info.js";
 
 const CURRENT_PROFILE_NAME = "-";
 const DEFAULT_PROFILE_NAME = "__Default_Settings__";
@@ -672,7 +673,7 @@ async function getProfileName(url, autoSave) {
 }
 
 async function getProfileOptions(profileName) {
-	const options = Object.assign({ profileName }, await getProfile(profileName));
+	const options = Object.assign({ profileName, applicationVersion: EXTENSION_VERSION, applicationCommit: EXTENSION_COMMIT, coreCommit: CORE_COMMIT }, await getProfile(profileName));
 	if (!BACKGROUND_SAVE_SUPPORTED) {
 		options.backgroundSave = false;
 	}
