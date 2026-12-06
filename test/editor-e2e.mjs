@@ -7,6 +7,7 @@ import { createServer } from "node:http";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
+import { crc32 } from "node:zlib";
 import { cdp, getTargets, options } from "simple-cdp";
 
 const EXTENSION_PATH = process.env.SF_EXTENSION_PATH || resolve(new URL("..", import.meta.url).pathname);
@@ -559,6 +560,11 @@ async function run() {
 	await assertEquals("plain drop on disk under the dropped filename", () => basename(savedPlainPath), "dropped-plain.html");
 	const savedPlainContent = readFileSync(savedPlainPath).toString();
 	await assertEquals("plain drop save is a plain page with the dropped content", async () => savedPlainContent.includes("Gamma") && !savedPlainContent.includes("data-sfz") && !savedPlainContent.includes("sfz-pages.json"), true);
+	// the editor writes the header of the page it saves: the CRC-32 of the file first, then the facts
+	// of the comment, and that the editor wrote the file
+	const savedPlainRootStartTag = (savedPlainContent.match(/^<!DOCTYPE html> <html data-sf-crc32="([0-9a-f]{8})" data-sf-crc32-filler="[0-7]{12}" data-sf-header="1" [^>]*>/) || [""]);
+	await assertEquals("plain drop save shows the CRC-32 of its bytes", async () => savedPlainRootStartTag[1], crc32(readFileSync(savedPlainPath)).toString(16).padStart(8, "0"));
+	await assertEquals("plain drop save says that the editor wrote it, and for which page", async () => ["data-sf-url=\"https://example.com/plain\"", "data-sf-saved=\"2026-08-27T00:00:00Z\"", "data-sf-operation=\"editor\""].every(attribute => savedPlainRootStartTag[0].includes(" " + attribute)), true);
 
 	// A page saved with "save the filename template data" carries its template, and the editor
 	// evaluates it again when the page is saved from it. {singlefile-name} and {singlefile-version}
@@ -733,7 +739,8 @@ async function run() {
 		const zip = await import(ZIP_MODULE_URL);
 		const savedData = new Uint8Array(readFileSync(savedFilePath));
 		const prelude = new TextDecoder().decode(savedData.subarray(0, 200));
-		await assertEquals("dropped archive save has an SFZ prelude", async () => /^<!DOCTYPE html>\s?<html data-sfz>/.test(prelude), true);
+		await assertEquals("dropped archive save has an SFZ prelude", async () => /^<!DOCTYPE html>\s?<html data-sf-crc32="[0-9a-f]{8}" data-sf-crc32-filler="[0-7]{12}" data-sfz>/.test(prelude), true);
+		await assertEquals("dropped archive save shows the CRC-32 of its bytes", async () => prelude.match(/data-sf-crc32="([0-9a-f]{8})"/)[1], crc32(savedData).toString(16).padStart(8, "0"));
 		const savedReader = new zip.ZipReader(new zip.Uint8ArrayReader(savedData));
 		const savedEntries = await savedReader.getEntries();
 		const savedNames = savedEntries.map(entry => entry.filename).sort();
@@ -748,7 +755,8 @@ async function run() {
 		const originalData = new Uint8Array(readFileSync(FIXTURE_PATH));
 		const savedData = new Uint8Array(readFileSync(savedFilePath));
 		const prelude = new TextDecoder().decode(savedData.subarray(0, 200));
-		await assertEquals("saved archive has an SFZ prelude", async () => prelude.startsWith("<!DOCTYPE html><html data-sfz>"), true);
+		await assertEquals("saved archive has an SFZ prelude", async () => /^<!DOCTYPE html><html data-sf-crc32="[0-9a-f]{8}" data-sf-crc32-filler="[0-7]{12}" data-sfz>/.test(prelude), true);
+		await assertEquals("saved archive shows the CRC-32 of its bytes", async () => prelude.match(/data-sf-crc32="([0-9a-f]{8})"/)[1], crc32(savedData).toString(16).padStart(8, "0"));
 		const savedReader = new zip.ZipReader(new zip.Uint8ArrayReader(savedData));
 		const originalReader = new zip.ZipReader(new zip.Uint8ArrayReader(originalData));
 		const savedEntries = await savedReader.getEntries();

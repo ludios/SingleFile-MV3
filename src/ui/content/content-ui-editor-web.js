@@ -25,6 +25,7 @@
 
 import { setLabels } from "./../../ui/common/common-content-ui.js";
 import { downloadPageForeground } from "../../core/common/download.js";
+import { EXTENSION_VERSION, EXTENSION_COMMIT, CORE_COMMIT } from "../../core/common/build-info.js";
 import { convert } from "../../lib/mhtml-to-html/mod.js";
 
 (() => {
@@ -1189,6 +1190,7 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 			doc.body.appendChild(element);
 			element.textContent = resource.content;
 		});
+		singlefile.helper.updateHeader(doc, { operation: "editor", extension: EXTENSION_VERSION, "extension-commit": EXTENSION_COMMIT, "core-commit": CORE_COMMIT });
 		if (pageCompressContent) {
 			const pageFilename = pageResources
 				.filter(resource => resource.filename.endsWith("index.html"))
@@ -1202,9 +1204,9 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 			let content = singlefile.helper.serialize(doc, compressHTML);
 			resources.sort((resourceLeft, resourceRight) => resourceRight.content.length - resourceLeft.content.length);
 			resources.forEach(resource => content = content.replaceAll(resource.content, resource.name));
-			return content + "<script " + SCRIPT_TEMPLATE_SHADOW_ROOT + ">" + NOTES_SCRIPT + "</script>";
+			return singlefile.helper.setChecksum(content + "<script " + SCRIPT_TEMPLATE_SHADOW_ROOT + ">" + NOTES_SCRIPT + "</script>");
 		} else {
-			return singlefile.helper.serialize(doc, compressHTML) + "<script " + SCRIPT_TEMPLATE_SHADOW_ROOT + ">" + NOTES_SCRIPT + "</script>";
+			return singlefile.helper.setChecksum(singlefile.helper.serialize(doc, compressHTML) + "<script " + SCRIPT_TEMPLATE_SHADOW_ROOT + ">" + NOTES_SCRIPT + "</script>");
 		}
 	}
 
