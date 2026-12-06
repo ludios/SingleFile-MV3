@@ -545,6 +545,9 @@ async function saveCompressedContent(message, tab, mimeType, compress) {
 						infobarPositionLeft: message.infobarPositionLeft,
 						infobarPositionRight: message.infobarPositionRight
 					});
+					if (!response) {
+						throw new Error("upload_cancelled");
+					}
 				}
 			} else {
 				const blob = await (await fetch(blobURI)).blob();
