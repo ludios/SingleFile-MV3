@@ -1,10 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, realpathSync } from "node:fs";
-import { resolve as resolvePath } from "node:path";
 import resolve from "@rollup/plugin-node-resolve";
 import { stripTypes } from "single-file-core/strip-types.js";
 
-const BUILD_INFO_PATH = resolvePath("src/core/common/build-info.js");
+const BUILD_INFO_PATH = realpathSync("src/core/common/build-info.js");
 
 // single-file-core is TypeScript limited to erasable syntax, whose types its stripTypes removes
 // with the blanks they would leave; the code moves, so warnings point into the stripped code
@@ -63,13 +62,20 @@ export default BUNDLES.map(([input, file, format, name]) => ({
 	plugins: [resolve(), buildInfo, stripCoreTypes]
 }));
 
-// the empty string outside a git checkout, e.g. in the source archive of the extension
+// the empty string when the directory is not the top of a git checkout, e.g. in the source archive
+// of the extension, even unpacked inside another repository
 function getCommit(directory) {
+	const git = (...args) => execFileSync("git", args, { cwd: directory, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+	let commit = "";
 	try {
-		const git = (...args) => execFileSync("git", args, { cwd: directory, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-		return git("rev-parse", "HEAD") + (git("status", "--porcelain", "--untracked-files=no") ? "-dirty" : "");
+		if (realpathSync(git("rev-parse", "--show-toplevel")) == realpathSync(directory)) {
+			commit = git("rev-parse", "HEAD");
+			// fails when a tracked file differs from the commit
+			git("diff", "--quiet", "HEAD", "--");
+		}
 		// eslint-disable-next-line no-unused-vars
 	} catch (error) {
-		return "";
+		commit += commit && "-dirty";
 	}
+	return commit;
 }
