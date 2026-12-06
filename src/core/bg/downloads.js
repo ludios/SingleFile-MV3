@@ -21,7 +21,7 @@
  *   Source.
  */
 
-/* global browser, fetch, TextEncoder, Blob */
+/* global browser, fetch, TextEncoder, TextDecoder, Blob */
 
 import * as config from "./config.js";
 import * as bookmarks from "./bookmarks.js";
@@ -41,7 +41,6 @@ import { download } from "./download-util.js";
 import * as yabson from "./../../lib/yabson/yabson.js";
 import { RestFormApi } from "../../lib/../lib/rest-form-api/index.js";
 import * as offscreen from "./offscreen.js";
-import { setChecksum } from "single-file-core/modules/checksum.ts";
 
 const partialContents = new Map();
 const tabData = new Map();
@@ -228,8 +227,7 @@ async function downloadContent(blob, message, tab) {
 			ui.onEdit(tabId);
 			await editor.open({ tabIndex: tab.index + 1, filename: message.filename, content: await blob.text(), url: message.originalUrl });
 		} else if (message.saveToClipboard) {
-			// text() drops the byte order mark, which the checksum of the page covered
-			await offscreen.saveToClipboard(setChecksum(await blob.text()), message.mimeType);
+			await offscreen.saveToClipboard(await getTextWithBOM(blob), message.mimeType);
 		} else if (message.saveWithWebDAV) {
 			response = await saveWithWebDAV(message.taskId, encodeSharpCharacter(message.filename), blob, message.webDAVURL, message.webDAVUser, message.webDAVPassword, { filenameConflictAction: message.filenameConflictAction, prompt });
 		} else if (message.saveWithMCP) {
@@ -257,7 +255,7 @@ async function downloadContent(blob, message, tab) {
 		} else if (message.saveWithCompanion) {
 			await companion.save({
 				filename: message.filename,
-				content: setChecksum(await blob.text()),
+				content: await getTextWithBOM(blob),
 				title: message.title,
 				url: message.originalUrl,
 				filenameConflictAction: message.filenameConflictAction
@@ -604,6 +602,10 @@ function openTab(tab, url) {
 		createTabProperties.index = tab.index + 1;
 	}
 	return browser.tabs.create(createTabProperties);
+}
+
+async function getTextWithBOM(blob) {
+	return new TextDecoder("utf-8", { ignoreBOM: true }).decode(await blob.arrayBuffer());
 }
 
 function encodeSharpCharacter(path) {

@@ -59,7 +59,7 @@ class MCP {
 		if (content instanceof Blob) {
 			const bytes = new Uint8Array(await content.arrayBuffer());
 			try {
-				content = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+				content = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
 			} catch (error) {
 				if (!await supportsBase64(this.serverUrl, this.authToken, options.signal, options.getRequestId)) {
 					throw new Error("The MCP server does not support binary files (the write_file tool has no 'encoding' argument)", { cause: error });
