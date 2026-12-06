@@ -10,6 +10,7 @@ archives), and the single-page regression path.
 
 ```sh
 pnpm install
+./build.sh
 pnpm run install-test-browser
 pnpm test
 ```

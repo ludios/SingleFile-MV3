@@ -13,10 +13,8 @@ This skill runs the change the way a user would and gives you the result to look
 
 The browser loads `lib/`, not `src/`.
 
-- After a change in `src/`: `./build.sh` (the production build, the one that is committed).
-- To try a local checkout of single-file-core (`../single-file-core`): `npm run dev`. It writes
-  unminified bundles into `lib/`, which must not be committed: restore them afterwards with
-  `git checkout -- lib/` when `src/` is unchanged, or with `./build.sh`.
+- After a change in `src/` or in single-file-core, which `package.json` links from
+  `../single-file-core`: `./build.sh`. `lib/` is build output and is not committed.
 
 ## 2. Run it
 

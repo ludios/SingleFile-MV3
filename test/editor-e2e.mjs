@@ -60,7 +60,7 @@ function findChrome() {
 			return executablePath;
 		}
 	}
-	throw new Error("Chrome for Testing not found, run: npm run install-test-browser");
+	throw new Error("Chrome for Testing not found, run: pnpm run install-test-browser");
 }
 
 function findChromeExecutable(root, depth) {
