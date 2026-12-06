@@ -199,7 +199,7 @@ async function downloadPage(pageData, options) {
 						message.truncated = pageData.content.length > MAX_CONTENT_SIZE;
 						if (message.truncated) {
 							message.finished = (blockIndex + 1) * MAX_CONTENT_SIZE >= pageData.content.length;
-							message.content = pageData.content.substring(blockIndex * MAX_CONTENT_SIZE, (blockIndex + 1) * MAX_CONTENT_SIZE);
+							message.content = pageData.content.substring(getBlockOffset(pageData.content, blockIndex), getBlockOffset(pageData.content, blockIndex + 1));
 						} else {
 							message.content = pageData.content;
 						}
@@ -225,6 +225,12 @@ async function downloadPage(pageData, options) {
 		await browser.runtime.sendMessage({ method: "downloads.end", taskId: options.taskId, hash, woleetKey: options.woleetKey });
 	}
 	clearInterval(pingInterval);
+}
+
+function getBlockOffset(content, blockIndex) {
+	const offset = blockIndex * MAX_CONTENT_SIZE;
+	const splitsSurrogatePair = blockIndex && (content.charCodeAt(offset) & 0xfc00) == 0xdc00;
+	return splitsSurrogatePair ? offset + 1 : offset;
 }
 
 async function downloadPageForeground(pageData, options) {
