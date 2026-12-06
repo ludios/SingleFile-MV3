@@ -57,7 +57,9 @@ export {
 
 async function downloadPage(pageData, options) {
 	if (options.includeBOM && typeof pageData.content == "string") {
-		pageData.content = "\ufeff" + pageData.content;
+		// the checksum of the page covers the byte order mark; the editor page loads this module as
+		// it is, without a bundle that could resolve an import from single-file-core
+		pageData.content = globalThis.singlefile.modules.checksum.setChecksum("\ufeff" + pageData.content);
 	}
 	const embeddedImage = options.embeddedImage;
 	const message = {
