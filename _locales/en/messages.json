@@ -607,6 +607,10 @@
 		"message": "apply the print stylesheets (save the page as it would be printed)",
 		"description": "Options page label: 'apply the print stylesheets (save the page as it would be printed)'"
 	},
+	"optionRemoveDarkReader": {
+		"message": "remove the Dark Reader theme",
+		"description": "Options page label: 'remove the Dark Reader theme'"
+	},
 	"optionsNetworkSubTitle": {
 		"message": "Network",
 		"description": "Options sub-title: 'Network'"

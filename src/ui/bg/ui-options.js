@@ -164,6 +164,7 @@ const removeAlternativeFontsLabel = document.getElementById("removeAlternativeFo
 const removeAlternativeImagesLabel = document.getElementById("removeAlternativeImagesLabel");
 const removeAlternativeMediasLabel = document.getElementById("removeAlternativeMediasLabel");
 const applyPrintStylesheetsLabel = document.getElementById("applyPrintStylesheetsLabel");
+const removeDarkReaderLabel = document.getElementById("removeDarkReaderLabel");
 const saveCreatedBookmarksLabel = document.getElementById("saveCreatedBookmarksLabel");
 const passReferrerOnErrorLabel = document.getElementById("passReferrerOnErrorLabel");
 const replaceBookmarkURLLabel = document.getElementById("replaceBookmarkURLLabel");
@@ -370,6 +371,7 @@ const removeAlternativeFontsInput = document.getElementById("removeAlternativeFo
 const removeAlternativeImagesInput = document.getElementById("removeAlternativeImagesInput");
 const removeAlternativeMediasInput = document.getElementById("removeAlternativeMediasInput");
 const applyPrintStylesheetsInput = document.getElementById("applyPrintStylesheetsInput");
+const removeDarkReaderInput = document.getElementById("removeDarkReaderInput");
 const saveCreatedBookmarksInput = document.getElementById("saveCreatedBookmarksInput");
 const passReferrerOnErrorInput = document.getElementById("passReferrerOnErrorInput");
 const replaceBookmarkURLInput = document.getElementById("replaceBookmarkURLInput");
@@ -929,6 +931,7 @@ removeAlternativeFontsLabel.textContent = browser.i18n.getMessage("optionRemoveA
 removeAlternativeImagesLabel.textContent = browser.i18n.getMessage("optionRemoveAlternativeImages");
 removeAlternativeMediasLabel.textContent = browser.i18n.getMessage("optionRemoveAlternativeMedias");
 applyPrintStylesheetsLabel.textContent = browser.i18n.getMessage("optionApplyPrintStylesheets");
+removeDarkReaderLabel.textContent = browser.i18n.getMessage("optionRemoveDarkReader");
 saveCreatedBookmarksLabel.textContent = browser.i18n.getMessage("optionSaveCreatedBookmarks");
 passReferrerOnErrorLabel.textContent = browser.i18n.getMessage("optionPassReferrerOnError");
 replaceBookmarkURLLabel.textContent = browser.i18n.getMessage("optionReplaceBookmarkURL");
@@ -1325,6 +1328,7 @@ async function refresh(profileName) {
 	customShortcutInput.value = profileOptions.customShortcut || "";
 	removeAlternativeMediasInput.checked = profileOptions.removeAlternativeMedias;
 	applyPrintStylesheetsInput.checked = profileOptions.applyPrintStylesheets;
+	removeDarkReaderInput.checked = profileOptions.removeDarkReader;
 	saveCreatedBookmarksInput.checked = profileOptions.saveCreatedBookmarks;
 	passReferrerOnErrorInput.checked = profileOptions.passReferrerOnError;
 	replaceBookmarkURLInput.checked = profileOptions.replaceBookmarkURL;
@@ -1561,6 +1565,7 @@ async function update() {
 			removeAlternativeImages: removeAlternativeImagesInput.checked,
 			removeAlternativeMedias: removeAlternativeMediasInput.checked,
 			applyPrintStylesheets: applyPrintStylesheetsInput.checked,
+			removeDarkReader: removeDarkReaderInput.checked,
 			saveCreatedBookmarks: saveCreatedBookmarksInput.checked,
 			passReferrerOnError: passReferrerOnErrorInput.checked,
 			replaceBookmarkURL: replaceBookmarkURLInput.checked,

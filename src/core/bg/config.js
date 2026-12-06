@@ -116,6 +116,7 @@ const DEFAULT_CONFIG = {
 	removeAlternativeFonts: true,
 	removeAlternativeMedias: true,
 	applyPrintStylesheets: false,
+	removeDarkReader: true,
 	removeAlternativeImages: true,
 	groupDuplicateImages: true,
 	maxSizeDuplicateImages: 512 * 1024,
