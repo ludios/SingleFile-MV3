@@ -740,7 +740,7 @@ async function run() {
 		const savedData = new Uint8Array(readFileSync(savedFilePath));
 		const prelude = new TextDecoder().decode(savedData.subarray(0, 200));
 		await assertEquals("dropped archive save has an SFZ prelude", async () => /^<!DOCTYPE html>\s?<html data-sf-crc32="[0-9a-f]{8}" data-sf-crc32-filler="[0-7]{12}" data-sfz>/.test(prelude), true);
-		await assertEquals("dropped archive save shows the CRC-32 of its bytes", async () => prelude.match(/data-sf-crc32="([0-9a-f]{8})"/)[1], crc32(savedData).toString(16).padStart(8, "0"));
+		await assertEquals("dropped archive save shows the CRC-32 of its bytes", async () => (prelude.match(/data-sf-crc32="([0-9a-f]{8})"/) || [])[1], crc32(savedData).toString(16).padStart(8, "0"));
 		const savedReader = new zip.ZipReader(new zip.Uint8ArrayReader(savedData));
 		const savedEntries = await savedReader.getEntries();
 		const savedNames = savedEntries.map(entry => entry.filename).sort();
@@ -756,7 +756,7 @@ async function run() {
 		const savedData = new Uint8Array(readFileSync(savedFilePath));
 		const prelude = new TextDecoder().decode(savedData.subarray(0, 200));
 		await assertEquals("saved archive has an SFZ prelude", async () => /^<!DOCTYPE html><html data-sf-crc32="[0-9a-f]{8}" data-sf-crc32-filler="[0-7]{12}" data-sfz>/.test(prelude), true);
-		await assertEquals("saved archive shows the CRC-32 of its bytes", async () => prelude.match(/data-sf-crc32="([0-9a-f]{8})"/)[1], crc32(savedData).toString(16).padStart(8, "0"));
+		await assertEquals("saved archive shows the CRC-32 of its bytes", async () => (prelude.match(/data-sf-crc32="([0-9a-f]{8})"/) || [])[1], crc32(savedData).toString(16).padStart(8, "0"));
 		const savedReader = new zip.ZipReader(new zip.Uint8ArrayReader(savedData));
 		const originalReader = new zip.ZipReader(new zip.Uint8ArrayReader(originalData));
 		const savedEntries = await savedReader.getEntries();

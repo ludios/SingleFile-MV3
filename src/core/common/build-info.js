@@ -21,9 +21,6 @@
  *   Source.
  */
 
-// The build this code is part of. rollup.config.js gives these their values when it bundles the
-// extension: the version of the manifest, and the commits of the extension and of single-file-core,
-// followed by "-dirty" when files of the commit were changed. Each saved page records them.
 const EXTENSION_VERSION = "";
 const EXTENSION_COMMIT = "";
 const CORE_COMMIT = "";
