@@ -5,3 +5,4 @@
 .staging/
 singlefile-extension-*.zip
 /test/.browser/
+/lib/

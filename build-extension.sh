@@ -7,9 +7,9 @@ for tool in zip jq; do
     fi
 done
 
-npm ci
+pnpm install --frozen-lockfile || exit 1
 
-./build.sh
+./build.sh || exit 1
 
 rm -f singlefile-extension-chromium.zip singlefile-extension-edge.zip
 
@@ -30,7 +30,7 @@ package_extension() {
             exit 1
         fi
     fi
-    (cd .staging && zip -r "../$1" manifest.json lib _locales src)
+    (cd .staging && zip -r "../$1" manifest.json lib _locales src) || exit 1
     rm -rf .staging
 }
 
@@ -44,9 +44,9 @@ sed -i.bak 's/image\/avif,//g' src/core/bg/config.js
 rm -f src/core/bg/config.js.bak
 # config.js is bundled into lib/ by rollup, so it must be rebuilt for the patches
 # above to reach the code that actually runs
-./build.sh
+./build.sh || exit 1
 package_extension singlefile-extension-edge.zip
 mv config.copy.js src/core/bg/config.js
 mv manifest.copy.json manifest.json
-# restore lib/ to the unpatched build kept in the repository
+# rebuild lib/ without the patches
 ./build.sh

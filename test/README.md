@@ -9,9 +9,9 @@ archives), and the single-page regression path.
 ## Running
 
 ```sh
-npm install
-npm run install-test-browser
-npm test
+pnpm install
+pnpm run install-test-browser
+pnpm test
 ```
 
 Chrome for Testing is required: branded Google Chrome (since ~v137) cannot

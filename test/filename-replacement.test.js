@@ -1,5 +1,5 @@
 // src/ui/common/filename-replacement.js carries replaceCharacters, a hand-copy of getValidFilename
-// in single-file-core/core/helper.js, because the options page runs unbundled source and cannot
+// in single-file-core/core/helper.ts, because the options page runs unbundled source and cannot
 // import the core. It powers the preview row of the replaced-characters table, so a drift shows up
 // as a preview that lies about what the save does.
 //
@@ -19,7 +19,7 @@ const {
 	getValidFilename,
 	DEFAULT_REPLACED_CHARACTERS: CORE_REPLACED_CHARACTERS,
 	DEFAULT_REPLACEMENT_CHARACTERS: CORE_REPLACEMENT_CHARACTERS
-} = await import("single-file-core/core/helper.js");
+} = await import("single-file-core/core/helper.ts");
 const {
 	getReplacements,
 	getReplacedCharactersOptions,

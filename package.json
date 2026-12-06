@@ -5,7 +5,6 @@
 	"author": "Gildas Lormeau",
 	"license": "AGPL-3.0-or-later",
 	"scripts": {
-		"dev": "./build-dev.sh",
 		"build": "./build-extension.sh",
 		"test": "node test/editor-e2e.mjs",
 		"test:unit": "node --test \"test/*.test.js\"",
@@ -13,18 +12,14 @@
 	},
 	"type": "module",
 	"dependencies": {
-		"single-file-core": "^1.24.0"
+		"single-file-core": "link:../single-file-core"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@puppeteer/browsers": "^3.2.1",
 		"@rollup/plugin-node-resolve": "16.0.3",
-		"@rollup/plugin-terser": "1.0.0",
 		"eslint": "^10.0.0",
 		"rollup": "^4.57.1",
 		"simple-cdp": "^1.10.1"
-	},
-	"overrides": {
-		"terser": "^5.15.0"
 	}
 }

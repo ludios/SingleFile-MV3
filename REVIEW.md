@@ -6,13 +6,8 @@ checks a workflow already enforces, the others rely on the reviewer.
 
 ## Build output
 
-- **A file under `src/` changes.** The rebuilt `lib/` must be in the same commit, produced with
-  `./build.sh`. The bundles in `lib/` are what the browser loads, a source change without them does
-  nothing. CI ("Check the committed build output").
-- **A file under `lib/` grows by thousands of lines.** It is a development build (`npm run dev`),
-  which is unminified and reads the local checkout of single-file-core. It must not be committed.
-- **`package.json` changes the `single-file-core` version.** `package-lock.json` and the rebuilt
-  `lib/` come with it, and the range names the version the extension was built against.
+- **A file under `lib/` is committed.** `lib/` is not tracked: `./build.sh` bundles it, unminified,
+  from `src/` and from single-file-core, which `package.json` links from `../single-file-core`.
 
 ## Both extensions
 
@@ -49,12 +44,12 @@ checks a workflow already enforces, the others rely on the reviewer.
 
 ## Code style
 
-- **Any code change.** Tabs, double quotes, semicolons, `npx eslint .` clean. CI ("Run linter").
+- **Any code change.** Tabs, double quotes, semicolons, `pnpm exec eslint .` clean. CI ("Run linter").
 - **A comment is added in `src/`.** The code is written without comments, the names carry the
   meaning. The exceptions are `// ignored` in an empty `catch` and the eslint directives.
 
 ## Tests
 
-- **A change in the annotation editor or in the saved-page scripts.** Run `npm test` (the editor
-  end-to-end suite, it needs the pinned Chrome installed by `npm run install-test-browser`). CI runs
-  the unit tests only (`npm run test:unit`).
+- **A change in the annotation editor or in the saved-page scripts.** Run `pnpm test` (the editor
+  end-to-end suite, it needs the pinned Chrome installed by `pnpm run install-test-browser`). CI runs
+  the unit tests only (`pnpm run test:unit`).
