@@ -17,6 +17,8 @@ rm -f singlefile-extension-chromium.zip singlefile-extension-edge.zip
 # packaged files only, from the WOLEET_API_KEY variable or the .woleet-key file
 WOLEET_API_KEY="${WOLEET_API_KEY:-$([ -f .woleet-key ] && cat .woleet-key)}"
 
+trap 'rm -rf .staging' EXIT
+
 package_extension() {
     rm -rf .staging
     mkdir .staging
@@ -38,6 +40,8 @@ package_extension singlefile-extension-chromium.zip
 
 cp src/core/bg/config.js config.copy.js
 cp manifest.json manifest.copy.json
+# the Edge patches below are undone even when a step fails
+trap 'mv config.copy.js src/core/bg/config.js; mv manifest.copy.json manifest.json; rm -rf .staging' EXIT
 jq 'del(.oauth2)' manifest.json > manifest.tmp.json && mv manifest.tmp.json manifest.json
 sed -i.bak 's/forceWebAuthFlow: false/forceWebAuthFlow: true/g' src/core/bg/config.js
 sed -i.bak 's/image\/avif,//g' src/core/bg/config.js
@@ -48,5 +52,6 @@ rm -f src/core/bg/config.js.bak
 package_extension singlefile-extension-edge.zip
 mv config.copy.js src/core/bg/config.js
 mv manifest.copy.json manifest.json
+trap - EXIT
 # rebuild lib/ without the patches
 ./build.sh
