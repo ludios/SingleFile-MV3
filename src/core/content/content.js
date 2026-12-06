@@ -458,6 +458,7 @@ async function processPage(options) {
 	const selectedFrame = options.frames && options.frames.find(frameData => frameData.requestedFrame);
 	options.win = globalThis;
 	if (selectedFrame) {
+		options.requestedFrame = true;
 		options.content = selectedFrame.content;
 		options.url = selectedFrame.baseURI;
 		options.canvases = selectedFrame.canvases;
