@@ -523,10 +523,6 @@
 		"message": "Ertelenmiş içerik",
 		"description": "Options sub-title: 'Deferred content'"
 	},
-	"optionGroupDuplicateImages": {
-		"message": "yinelenen görüntüleri gruplandır",
-		"description": "Options page label: 'group duplicate images together'"
-	},
 	"optionImageReductionFactor": {
 		"message": "görüntü küçültme faktörü",
 		"description": "Options page label: 'image reduction factor'"

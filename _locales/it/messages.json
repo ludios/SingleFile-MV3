@@ -523,10 +523,6 @@
 		"message": "Contenuto differito",
 		"description": "Options sub-title: 'Deferred content'"
 	},
-	"optionGroupDuplicateImages": {
-		"message": "raggruppa insieme immagini duplicate",
-		"description": "Options page label: 'group duplicate images together'"
-	},
 	"optionImageReductionFactor": {
 		"message": "fattore di riduzione dell'immagine",
 		"description": "Options page label: 'image reduction factor'"

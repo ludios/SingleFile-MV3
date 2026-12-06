@@ -523,10 +523,6 @@
 		"message": "延後載入的內容",
 		"description": "Options sub-title: 'Deferred content'"
 	},
-	"optionGroupDuplicateImages": {
-		"message": "將重複的圖片歸為一組",
-		"description": "Options page label: 'group duplicate images together'"
-	},
 	"optionImageReductionFactor": {
 		"message": "圖片縮小比例",
 		"description": "Options page label: 'image reduction factor'"

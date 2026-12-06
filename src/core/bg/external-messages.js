@@ -62,8 +62,6 @@ const CAPTURE_OPTION_NAMES = [
 	"removeDarkReader",
 	"removeAlternativeImages",
 	"compressHTML",
-	"groupDuplicateImages",
-	"maxSizeDuplicateImages",
 	"groupDuplicateStylesheets",
 	"moveStylesInHead",
 	"customStylesheet",

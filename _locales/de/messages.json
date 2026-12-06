@@ -523,10 +523,6 @@
 		"message": "Zurückgestellte Inhalte",
 		"description": "Options sub-title: 'Deferred content'"
 	},
-	"optionGroupDuplicateImages": {
-		"message": "Doppelte Bilder zusammenfassen",
-		"description": "Options page label: 'group duplicate images together'"
-	},
 	"optionImageReductionFactor": {
 		"message": "Größenreduktionsfaktor",
 		"description": "Options page label: 'image reduction factor'"

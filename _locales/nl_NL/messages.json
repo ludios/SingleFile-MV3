@@ -523,10 +523,6 @@
 		"message": "Uitgestelde inhoud",
 		"description": "Options sub-title: 'Deferred content'"
 	},
-	"optionGroupDuplicateImages": {
-		"message": "dubbele afbeeldingen samenvoegen",
-		"description": "Options page label: 'group duplicate images together'"
-	},
 	"optionImageReductionFactor": {
 		"message": "factor voor verkleining van afbeeldingen",
 		"description": "Options page label: 'image reduction factor'"

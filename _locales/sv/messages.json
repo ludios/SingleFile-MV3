@@ -523,10 +523,6 @@
 		"message": "Fördröjt innehåll",
 		"description": "Options sub-title: 'Deferred content'"
 	},
-	"optionGroupDuplicateImages": {
-		"message": "gruppera dubbletter av bilder",
-		"description": "Options page label: 'group duplicate images together'"
-	},
 	"optionImageReductionFactor": {
 		"message": "förminskningsfaktor för bilder",
 		"description": "Options page label: 'image reduction factor'"

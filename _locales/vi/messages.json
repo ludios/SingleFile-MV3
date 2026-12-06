@@ -523,10 +523,6 @@
 		"message": "Nội dung tải sau",
 		"description": "Options sub-title: 'Deferred content'"
 	},
-	"optionGroupDuplicateImages": {
-		"message": "gộp các hình ảnh trùng lặp",
-		"description": "Options page label: 'group duplicate images together'"
-	},
 	"optionImageReductionFactor": {
 		"message": "hệ số thu nhỏ hình ảnh",
 		"description": "Options page label: 'image reduction factor'"

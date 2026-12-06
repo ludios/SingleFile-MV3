@@ -523,10 +523,6 @@
 		"message": "Odroczona treść",
 		"description": "Options sub-title: 'Deferred content'"
 	},
-	"optionGroupDuplicateImages": {
-		"message": "grupuj zduplikowane obrazy razem",
-		"description": "Options page label: 'group duplicate images together'"
-	},
 	"optionImageReductionFactor": {
 		"message": "współczynnik redukcji obrazów",
 		"description": "Options page label: 'image reduction factor'"

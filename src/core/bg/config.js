@@ -118,8 +118,6 @@ const DEFAULT_CONFIG = {
 	applyPrintStylesheets: false,
 	removeDarkReader: true,
 	removeAlternativeImages: true,
-	groupDuplicateImages: true,
-	maxSizeDuplicateImages: 512 * 1024,
 	saveRawPage: false,
 	saveToClipboard: false,
 	addProof: false,
@@ -353,6 +351,8 @@ function upgradeProfile(profile) {
 		profile._migratedDeferredContentOptions = true;
 	}
 	delete profile.blockAlternativeImages;
+	delete profile.groupDuplicateImages;
+	delete profile.maxSizeDuplicateImages;
 	for (const key of Object.keys(DEFAULT_CONFIG)) {
 		if (profile[key] === undefined) {
 			profile[key] = DEFAULT_CONFIG[key];

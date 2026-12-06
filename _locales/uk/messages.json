@@ -523,10 +523,6 @@
 		"message": "Відстрочений вміст",
 		"description": "Options sub-title: 'Deferred content'"
 	},
-	"optionGroupDuplicateImages": {
-		"message": "групувати дублікати зображень",
-		"description": "Options page label: 'group duplicate images together'"
-	},
 	"optionImageReductionFactor": {
 		"message": "коефіцієнт зменшення розміру зображення",
 		"description": "Options page label: 'image reduction factor'"

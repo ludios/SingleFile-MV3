@@ -523,10 +523,6 @@
 		"message": "延迟加载的内容",
 		"description": "Options sub-title: 'Deferred content'"
 	},
-	"optionGroupDuplicateImages": {
-		"message": "将重复图片分组到一起",
-		"description": "Options page label: 'group duplicate images together'"
-	},
 	"optionImageReductionFactor": {
 		"message": "图片缩小系数",
 		"description": "Options page label: 'image reduction factor'"

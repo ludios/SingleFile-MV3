@@ -216,7 +216,6 @@ const autoSettingsProfileLabel = document.getElementById("autoSettingsProfileLab
 const autoSettingsAutoSaveProfileLabel = document.getElementById("autoSettingsAutoSaveProfileLabel");
 const showAllProfilesLabel = document.getElementById("showAllProfilesLabel");
 const showAutoSaveProfileLabel = document.getElementById("showAutoSaveProfileLabel");
-const groupDuplicateImagesLabel = document.getElementById("groupDuplicateImagesLabel");
 const confirmInfobarLabel = document.getElementById("confirmInfobarLabel");
 const autoCloseLabel = document.getElementById("autoCloseLabel");
 const buttonSaveSelectionLabel = document.getElementById("buttonSaveSelectionLabel");
@@ -386,7 +385,6 @@ const archivePageTransitionsInput = document.getElementById("archivePageTransiti
 const disableCompressionInput = document.getElementById("disableCompressionInput");
 const preventAppendedDataInput = document.getElementById("preventAppendedDataInput");
 const passwordInput = document.getElementById("passwordInput");
-const groupDuplicateImagesInput = document.getElementById("groupDuplicateImagesInput");
 const infobarTemplateInput = document.getElementById("infobarTemplateInput");
 const blockMixedContentInput = document.getElementById("blockMixedContentInput");
 const saveOriginalURLsInput = document.getElementById("saveOriginalURLsInput");
@@ -948,7 +946,6 @@ archivePageTransitionsNoneLabel.textContent = browser.i18n.getMessage("optionArc
 disableCompressionLabel.textContent = browser.i18n.getMessage("optionDisableCompression");
 preventAppendedDataLabel.textContent = browser.i18n.getMessage("optionPreventAppendedData");
 passwordLabel.textContent = browser.i18n.getMessage("optionPassword");
-groupDuplicateImagesLabel.textContent = browser.i18n.getMessage("optionGroupDuplicateImages");
 titleLabel.textContent = browser.i18n.getMessage("optionsTitle");
 setLinkLabel(optionsNewWindowLink, "optionsNewWindowLink");
 setLinkLabel(optionsEditorLink, "optionsEditorLink");
@@ -1321,7 +1318,6 @@ async function refresh(profileName) {
 	autoSaveExternalSaveInput.parentElement.hidden = !companionState.enabled;
 	removeAlternativeFontsInput.checked = profileOptions.removeAlternativeFonts;
 	removeAlternativeImagesInput.checked = profileOptions.removeAlternativeImages;
-	groupDuplicateImagesInput.checked = profileOptions.groupDuplicateImages;
 	imageReductionFactorInput.value = profileOptions.imageReductionFactor;
 	imageQualityInput.value = profileOptions.imageQuality;
 	imageQualityInput.disabled = !(profileOptions.imageReductionFactor > 1);
@@ -1582,7 +1578,6 @@ async function update() {
 			selfExtractingArchive: fileFormatSelectInput.value.includes("self-extracting"),
 			extractDataFromPage: fileFormatSelectInput.value == "self-extracting-zip-universal",
 			password: passwordInput.value,
-			groupDuplicateImages: groupDuplicateImagesInput.checked,
 			imageReductionFactor: imageReductionFactorInput.value,
 			imageQuality: imageQualityInput.value === "" ? 0.8 : Math.min(Math.max(imageQualityInput.value, 0), 1),
 			infobarTemplate: infobarTemplateInput.value,

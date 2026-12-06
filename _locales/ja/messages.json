@@ -523,10 +523,6 @@
 		"message": "遅延コンテンツ",
 		"description": "Options sub-title: 'Deferred content'"
 	},
-	"optionGroupDuplicateImages": {
-		"message": "重複画像をグループ化する",
-		"description": "Options page label: 'group duplicate images together'"
-	},
 	"optionImageReductionFactor": {
 		"message": "画像の縮小係数",
 		"description": "Options page label: 'image reduction factor'"
