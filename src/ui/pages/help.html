@@ -339,17 +339,19 @@
 				<ul>
 					<li data-options-label="compressHTMLLabel"> <span class="option">Option: compress HTML
 							content</span>
-						<p>Check this option to remove all HTML comments and unneeded tags, spaces, quotes and
-							whitespace characters. Checking this option helps to reduce the size of the file without
-							altering the document.</p>
-						<p class="notice">It is recommended to <u>check</u> this option</p>
+						<p>Check this option to remove most HTML comments and the tags, attributes, quotes and
+							whitespace characters a browser does not need. Checking this option reduces the size of the
+							file a little, but the comments are lost, selectors on the removed attributes stop matching,
+							and a layout that depends on whitespace can change.</p>
+						<p class="notice">It is recommended to <u>uncheck</u> this option</p>
 					</li>
 					<li data-options-label="removeHiddenElementsLabel"> <span class="option">Option: remove hidden
 							elements</span>
 						<p>Check this option to remove all hidden elements. Checking this option can help to reduce the
-							size of the file without altering the document. It may also increase the CPU consumption and
+							size of the file, but what was hidden when the page was saved is lost, such as a menu shown
+							on hover or the other panels of a set of tabs. It may also increase the CPU consumption and
 							the time needed to save a page.</p>
-						<p class="notice">It is recommended to <u>check</u> this option</p>
+						<p class="notice">It is recommended to <u>uncheck</u> this option</p>
 					</li>
 					<li data-options-label="removedElementsSelectorLabel"> <span class="option">Option: remove specific
 							elements</span>
